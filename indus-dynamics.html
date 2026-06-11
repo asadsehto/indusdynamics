@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indus Dynamics — Engineering Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080604;
+    --bg2: #0e0b08;
+    --bg3: #141008;
+    --terra: #c4622d;
+    --terra-light: #e07840;
+    --gold: #c9993a;
+    --teal: #2aa59e;
+    --teal-light: #3dc4bc;
+    --cream: #f0e8d5;
+    --muted: #8a7d6a;
+    --border: rgba(196,98,45,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS BACKGROUND ── */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,6,4,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--terra); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--terra-light); }
+
+  .nav-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terra);
+    border: 1px solid var(--terra);
+    padding: 0.5rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--terra); color: #fff; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-seal {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title-alt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--terra-light);
+    display: block;
+    opacity: 0;
+    animation: fadeUp 1s 0.65s forwards;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 1.8rem;
+    letter-spacing: 0.06em;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .hero-tagline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .btn-primary {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    background: var(--terra);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--terra-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover { border-color: var(--cream); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── DIVIDER ── */
+  .seal-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 auto 4rem;
+    max-width: 400px;
+    opacity: 0.5;
+  }
+
+  .seal-divider::before,
+  .seal-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .seal-divider svg { flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: var(--cream);
+  }
+
+  .section-title span { color: var(--terra); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: #b5a898;
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+
+  .about-text p strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1.55;
+    border-left: 2px solid var(--terra);
+    padding-left: 1.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .about-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    background: rgba(196,98,45,0.04);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .stat-card:hover { border-color: rgba(196,98,45,0.4); background: rgba(196,98,45,0.07); }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--terra-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    border: 1.5px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    padding: 2.5rem 2rem;
+    background: var(--bg);
+    border: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--terra);
+    transition: height 0.3s;
+  }
+
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: var(--bg2); }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.4rem;
+    color: var(--terra);
+  }
+
+  .service-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── FOUNDER ── */
+  #founder { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .founder-photo-wrap {
+    position: relative;
+  }
+
+  .founder-photo-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .founder-initials {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(196,98,45,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  .founder-geo {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 50%;
+    height: 50%;
+    opacity: 0.12;
+  }
+
+  .founder-tag {
+    position: absolute;
+    bottom: -1px;
+    left: -1px;
+    background: var(--terra);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .founder-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .founder-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2rem;
+  }
+
+  .founder-bio p {
+    font-size: 0.97rem;
+    color: #b5a898;
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+
+  .founder-bio p strong { color: var(--cream); font-weight: 500; }
+
+  .founder-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: rgba(196,98,45,0.05);
+  }
+
+  /* ── CAREERS ── */
+  #careers { background: var(--bg); }
+
+  .careers-intro {
+    max-width: 620px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: #b5a898;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  .careers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .career-card {
+    border: 1px solid var(--border);
+    padding: 2rem 2.2rem;
+    background: var(--bg2);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .career-card:hover { border-color: rgba(196,98,45,0.5); transform: translateY(-3px); }
+
+  .career-type {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .career-type.intern { background: rgba(42,165,158,0.15); color: var(--teal-light); border: 1px solid rgba(42,165,158,0.3); }
+  .career-type.job { background: rgba(196,98,45,0.15); color: var(--terra-light); border: 1px solid rgba(196,98,45,0.3); }
+
+  .career-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .career-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+  .career-card .apply-link {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terra);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .career-card .apply-link:hover { border-color: var(--terra); }
+
+  .careers-cta {
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .careers-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 480px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info p { font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.88rem;
+    color: #b5a898;
+  }
+
+  .contact-item-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--terra);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    width: 100%;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: rgba(196,98,45,0.5); }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: var(--muted); }
+
+  .contact-form button {
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .contact-form button:hover { background: var(--terra-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .footer-logo span { color: var(--terra); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(138,125,106,0.6);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(138,125,106,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--terra); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.05); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .about-grid,
+    .founder-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .careers-grid { grid-template-columns: 1fr; }
+    .founder-grid { grid-template-columns: 1fr; }
+    .founder-photo-frame { aspect-ratio: 16/9; max-height: 280px; }
+    footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+    .section-inner { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">INDUS<span>·</span>DYNAMICS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#careers" class="nav-cta">Join Us</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Indus-inspired seal SVG -->
+  <svg class="hero-seal" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="82" height="82" stroke="#c4622d" stroke-width="1.5"/>
+    <rect x="12" y="12" width="66" height="66" stroke="rgba(196,98,45,0.4)" stroke-width="1"/>
+    <polygon points="45,18 55,35 72,35 59,46 64,63 45,53 26,63 31,46 18,35 35,35" stroke="#c4622d" stroke-width="1.2" fill="rgba(196,98,45,0.07)"/>
+    <circle cx="45" cy="45" r="8" stroke="#c9993a" stroke-width="1" fill="rgba(201,153,58,0.08)"/>
+    <line x1="4" y1="4" x2="12" y2="12" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+    <line x1="86" y1="4" x2="78" y2="12" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+    <line x1="4" y1="86" x2="12" y2="78" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+    <line x1="86" y1="86" x2="78" y2="78" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+  </svg>
+
+  <p class="hero-eyebrow">Sukkur, Pakistan · Est. 2025</p>
+
+  <h1 class="hero-title">
+    Indus Dynamics
+    <span class="hero-title-alt">Engineering Intelligence</span>
+  </h1>
+
+  <p class="hero-tagline">
+    Rooted in the oldest civilization. <em>Building the next one.</em>
+  </p>
+
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">What We Build</a>
+    <a href="#careers" class="btn-outline">Join the Team</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">Our Origin</p>
+        <h2 class="section-title">Where <span>Civilization</span> Meets Code</h2>
+        <p>Indus Dynamics was born in Sukkur — the heart of Sindh, on the banks of the same river that powered one of humanity's most remarkable civilizations over 4,500 years ago.</p>
+        <p>The Indus Valley builders engineered <strong>grid cities, drainage systems, and trade networks</strong> millennia before the rest of the world caught up. We carry that same instinct for precision, systems thinking, and long-term vision into the age of artificial intelligence.</p>
+        <p>We are not just building software. We are making a statement: that <strong>world-class AI can be built here</strong> — in Sindh, in Pakistan, by people who understand that geography was never a limitation for greatness.</p>
+        <blockquote class="about-quote">
+          "If the Indus could power a civilization —<br>it can power a company."
+        </blockquote>
+      </div>
+      <div class="about-visual reveal">
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Locally Built · Globally Relevant</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AI-First</div>
+          <div class="stat-label">Every product, every solution</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Sukkur</div>
+          <div class="stat-label">Headquarters — Sindh, Pakistan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Open</div>
+          <div class="stat-label">Internships · Research · Full-time Roles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label reveal">What We Do</p>
+    <h2 class="section-title reveal">Intelligent <span>Systems</span>,<br>Real Problems</h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="22" cy="22" r="18"/>
+          <circle cx="22" cy="22" r="8"/>
+          <line x1="22" y1="4" x2="22" y2="14"/>
+          <line x1="22" y1="30" x2="22" y2="40"/>
+          <line x1="4" y1="22" x2="14" y2="22"/>
+          <line x1="30" y1="22" x2="40" y2="22"/>
+        </svg>
+        <h3>AI Agents & Automation</h3>
+        <p>Autonomous AI systems that handle end-to-end workflows — from data ingestion to decision-making — reducing manual overhead and scaling operations intelligently.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="6" y="10" width="32" height="22" rx="2"/>
+          <path d="M14 22l4 4 8-10" stroke-linecap="round"/>
+          <line x1="16" y1="36" x2="28" y2="36"/>
+          <line x1="22" y1="32" x2="22" y2="36"/>
+        </svg>
+        <h3>Natural Language Processing</h3>
+        <p>Multilingual NLP solutions with deep support for Urdu, Sindhi, and English. Chatbots, summarization engines, semantic search, and document intelligence.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="8" y="8" width="12" height="12" rx="1"/>
+          <rect x="24" y="8" width="12" height="12" rx="1"/>
+          <rect x="8" y="24" width="12" height="12" rx="1"/>
+          <rect x="24" y="24" width="12" height="12" rx="1"/>
+          <circle cx="22" cy="22" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3>Computer Vision</h3>
+        <p>Visual intelligence pipelines for object detection, document scanning, quality control, and surveillance — built to run on constrained hardware without cloud dependency.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <polyline points="6,32 14,20 22,26 30,14 38,18"/>
+          <line x1="6" y1="38" x2="38" y2="38"/>
+          <line x1="6" y1="6" x2="6" y2="38"/>
+        </svg>
+        <h3>Applied ML & Analytics</h3>
+        <p>Predictive models, anomaly detection, and data pipelines that extract signal from noise — turning raw institutional data into actionable intelligence.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="22" cy="14" r="6"/>
+          <circle cx="10" cy="34" r="5"/>
+          <circle cx="34" cy="34" r="5"/>
+          <line x1="17" y1="18" x2="13" y2="30"/>
+          <line x1="27" y1="18" x2="31" y2="30"/>
+          <line x1="15" y1="34" x2="29" y2="34"/>
+        </svg>
+        <h3>LLM Integration & Fine-tuning</h3>
+        <p>Deploying, fine-tuning, and integrating large language models for domain-specific use cases — locally on your infrastructure, with no data leaving your premises.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="6" y="6" width="32" height="32" rx="2"/>
+          <line x1="6" y1="16" x2="38" y2="16"/>
+          <line x1="18" y1="16" x2="18" y2="38"/>
+          <circle cx="12" cy="11" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3>EdTech & Institutional AI</h3>
+        <p>AI tools built specifically for universities and schools — lecture transcription, automated assessments, knowledge management, and smart student platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="section-inner">
+    <div class="founder-grid">
+      <div class="founder-photo-wrap reveal">
+        <div class="founder-photo-frame">
+          <div class="founder-initials">AM</div>
+          <svg class="founder-geo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#c4622d" stroke-width="1.5" fill="none"/>
+            <polygon points="100,40 160,72 160,128 100,160 40,128 40,72" stroke="#c4622d" stroke-width="1" fill="none"/>
+            <polygon points="100,70 130,87 130,113 100,130 70,113 70,87" stroke="#c9993a" stroke-width="1" fill="none"/>
+            <circle cx="100" cy="100" r="12" stroke="#c4622d" stroke-width="1" fill="none"/>
+          </svg>
+          <div class="founder-tag">Founder & CEO</div>
+        </div>
+      </div>
+      <div class="founder-info reveal">
+        <p class="section-label">The Person Behind It</p>
+        <h2 class="founder-name">Asad</h2>
+        <p class="founder-title">Founder & CEO · AI Engineer · IBA Sukkur</p>
+        <div class="founder-bio">
+          <p>Asad is an AI Engineer and the founder of Indus Dynamics, building the company from the ground up in Sukkur — the city he calls home and the civilization he draws inspiration from.</p>
+          <p>Currently completing his <strong>Final Year Project</strong> at IBA Sukkur, Asad has spent years at the intersection of machine learning, autonomous systems, and real-world AI deployment. His work spans local LLM inference, speech recognition for low-resource languages, intelligent automation pipelines, and multi-modal AI applications.</p>
+          <p>Indus Dynamics is his answer to a simple question: <strong>why should the best AI only come from Silicon Valley?</strong> The Indus didn't stop flowing at national borders — and neither will the company it inspired.</p>
+        </div>
+        <div class="founder-badges">
+          <span class="badge">AI Engineering</span>
+          <span class="badge">Local LLM / Ollama</span>
+          <span class="badge">Speech Recognition</span>
+          <span class="badge">Computer Vision</span>
+          <span class="badge">Python</span>
+          <span class="badge">ML Pipelines</span>
+          <span class="badge">IBA Sukkur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+  <div class="section-inner">
+    <p class="section-label reveal">Grow With Us</p>
+    <h2 class="section-title reveal">Join <span>Indus Dynamics</span></h2>
+    <p class="careers-intro reveal">
+      We are actively looking for curious minds — students, engineers, and researchers who want to build real AI, not just talk about it. Whether you're a final-year student or an experienced professional, there is a place for you here.
+    </p>
+    <div class="careers-grid">
+      <div class="career-card reveal">
+        <span class="career-type intern">Internship</span>
+        <h3>AI / ML Engineering Intern</h3>
+        <p>Work on live AI projects — from model training and fine-tuning to building production-ready inference pipelines. Hands-on from day one. Ideal for CS/EE/AI students.</p>
+        <a href="mailto:careers@indusdynamics.pk" class="apply-link">Apply Now →</a>
+      </div>
+      <div class="career-card reveal">
+        <span class="career-type intern">Internship</span>
+        <h3>NLP Research Intern</h3>
+        <p>Contribute to natural language processing research focused on Urdu, Sindhi, and low-resource South Asian languages. Co-authorship opportunities on research output.</p>
+        <a href="mailto:careers@indusdynamics.pk" class="apply-link">Apply Now →</a>
+      </div>
+      <div class="career-card reveal">
+        <span class="career-type job">Full-time</span>
+        <h3>Senior AI Engineer</h3>
+        <p>Lead the development of AI systems across our product lines. Experience with deployment, MLOps, and production LLM applications required. Remote-friendly.</p>
+        <a href="mailto:careers@indusdynamics.pk" class="apply-link">Apply Now →</a>
+      </div>
+      <div class="career-card reveal">
+        <span class="career-type job">Full-time</span>
+        <h3>Full-stack AI Developer</h3>
+        <p>Build the interfaces and APIs that bring our AI to users. You're comfortable with both backend ML integration and modern frontend frameworks.</p>
+        <a href="mailto:careers@indusdynamics.pk" class="apply-link">Apply Now →</a>
+      </div>
+    </div>
+    <div class="careers-cta reveal">
+      <p>"Don't see your role? We're always looking for exceptional people. Send us your CV and tell us what you'd build."</p>
+      <a href="mailto:careers@indusdynamics.pk" class="btn-primary">Send Open Application</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2>Let's Build<br>Something Together</h2>
+        <p>Whether you're a business looking for AI solutions, a researcher exploring collaboration, or a student who wants to intern — we'd love to hear from you.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 5l6 4 6-4"/>
+                <rect x="1" y="3" width="16" height="12" rx="1.5"/>
+              </svg>
+            </div>
+            <span>hello@indusdynamics.pk</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 1C6.2 1 4 3.2 4 6c0 4 5 11 5 11s5-7 5-11c0-2.8-2.2-5-5-5z"/>
+                <circle cx="9" cy="6" r="1.8"/>
+              </svg>
+            </div>
+            <span>Sukkur, Sindh, Pakistan</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M16 3H2a1 1 0 00-1 1v10a1 1 0 001 1h14a1 1 0 001-1V4a1 1 0 00-1-1z"/>
+                <path d="M1 4l8 6 8-6"/>
+              </svg>
+            </div>
+            <span>LinkedIn: Indus Dynamics</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <input type="text" placeholder="Subject">
+          <textarea rows="5" placeholder="Your message..."></textarea>
+          <button type="submit">Send Message</button>
+          <p id="form-msg" style="font-size:0.8rem;color:var(--teal);display:none;margin-top:0.4rem;">Message sent! We'll get back to you soon.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">INDUS<span>·</span>DYNAMICS</span>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Indus Dynamics · Sukkur, Pakistan · All rights reserved.</span>
+</footer>
+
+<script>
+/* ── BACKGROUND CANVAS: Indus geometric grid ── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function drawBg() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const size = 60;
+  ctx.strokeStyle = 'rgba(196,98,45,0.35)';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < canvas.width; x += size) {
+    for (let y = 0; y < canvas.height; y += size) {
+      ctx.strokeRect(x, y, size, size);
+      if ((Math.floor(x/size) + Math.floor(y/size)) % 5 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(x + size*0.5, y + size*0.15);
+        ctx.lineTo(x + size*0.85, y + size*0.5);
+        ctx.lineTo(x + size*0.5, y + size*0.85);
+        ctx.lineTo(x + size*0.15, y + size*0.5);
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(201,153,58,0.2)';
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(196,98,45,0.35)';
+      }
+    }
+  }
+}
+drawBg();
+window.addEventListener('resize', drawBg);
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+
+/* ── FORM ── */
+function handleForm(e) {
+  e.preventDefault();
+  document.getElementById('form-msg').style.display = 'block';
+  e.target.reset();
+}
+</script>
+</body>
+</html>
